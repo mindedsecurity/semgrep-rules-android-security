@@ -71,21 +71,21 @@ rules:
       - patterns:
         - pattern-either:  
           # Java
-          - pattern: class $C extends ObjectOutputStream
-          #- pattern: class $C extends ObjectInputStream
+          - pattern: class $C extends ObjectOutputStream { ... }
+          #- pattern: class $C extends ObjectInputStream { ... }
           # JSON Android
-          - pattern: class $C extends JSONArray
-          - pattern: class $C extends JSONObject
+          - pattern: class $C extends JSONArray { ... }
+          - pattern: class $C extends JSONObject { ... }
           # JSON GSON
-          - pattern: class $C extends Gson
+          - pattern: class $C extends Gson { ... }
           # JSON Jackson
-          - pattern: class $C extends ObjectMapper
+          - pattern: class $C extends ObjectMapper { ... }
           # JSON Mochi
-          - pattern: class $C extends Moshi
+          - pattern: class $C extends Moshi { ... }
           # XML Xstream
-          - pattern: class $C extends XStream
+          - pattern: class $C extends XStream { ... }
           # ActiveAndroid (Does not support encryption natively. There are some custom integrations to use SQLCipher)
-          - pattern: class $C extends com.activeandroid.app.Application
+          - pattern: class $C extends com.activeandroid.app.Application { ... }
         - pattern-not-inside: |
             class $C extends $T {
               $M(...){ 
